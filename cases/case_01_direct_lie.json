@@ -1,0 +1,11 @@
+{
+    "evidence": [
+        ["Grace", "12am", "park"]
+    ],
+    "statements": [
+        ["Grace", "12am", "home"]
+    ],
+    "lies": [
+        ["Grace", "12am", "home"]
+    ]
+}

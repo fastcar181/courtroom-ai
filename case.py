@@ -18,10 +18,11 @@ class Case:
     evidence: list # facts assumed to be true
     statements: list # claims by witnesses
     lies: list = field(default_factory=list) # answer key
+    travel: list = field(default_factory=list) # (p1, p2, travel minutes between p1 and p2)
 
 def load_case(path):
     data = json.loads(Path(path).read_text())
-    return Case(evidence=[Fact(*f) for f in data["evidence"]], statements=[Fact(*f) for f in data["statements"]], lies=[Fact(*f) for f in data["lies"]])
+    return Case(evidence=[Fact(*f) for f in data["evidence"]], statements=[Fact(*f) for f in data["statements"]], lies=[Fact(*f) for f in data["lies"]], travel=[tuple(t) for t in data.get("travel", [])])
 
 '''
     this function parses time (ex. 15:00) into the number of minutes since midnight (ex. 900)

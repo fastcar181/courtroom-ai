@@ -1,5 +1,6 @@
 from case import Case, Fact, load_case, parse_time
 from solver import find_contradictions_baseline
+import inspect
 
 '''
     TEST: verifies that the base solver catches a contradictory statement with evidence
@@ -7,7 +8,7 @@ from solver import find_contradictions_baseline
 def test_catch_lie():
     case = load_case("cases/direct_lie.json")
     result = find_contradictions_baseline(case)
-    print(f"FLAGGED {result}, EXPECTED {case.lies}")
+    print(f"{inspect.currentframe().f_code.co_name}: FLAGGED {result}, EXPECTED {case.lies}")
     assert len(result) == 1
 
 '''
@@ -16,7 +17,7 @@ def test_catch_lie():
 def test_no_lie():
     case = load_case("cases/no_lie.json")
     result = find_contradictions_baseline(case)
-    print(f"FLAGGED {result}, EXPECTED {case.lies}")
+    print(f"{inspect.currentframe().f_code.co_name}: FLAGGED {result}, EXPECTED {case.lies}")
     assert len(result) == 0
 
 '''
@@ -25,7 +26,7 @@ def test_no_lie():
 def test_two_lies():
     case = load_case("cases/two_lies.json")
     result = find_contradictions_baseline(case)
-    print(f"FLAGGED {result}, EXPECTED {case.lies}")
+    print(f"{inspect.currentframe().f_code.co_name}: FLAGGED {result}, EXPECTED {case.lies}")
     assert len(result) == 2
 
 '''
@@ -34,7 +35,7 @@ def test_two_lies():
 def test_statement_clash():
     case = load_case("cases/witness_clash.json")
     result = find_contradictions_baseline(case)
-    print(f"FLAGGED {result}, EXPECTED {case.lies}")
+    print(f"{inspect.currentframe().f_code.co_name}: FLAGGED {result}, EXPECTED {case.lies}")
     assert len(result) == 0
 
 '''
@@ -44,5 +45,5 @@ def test_parse_time():
     time = "15:15"
     expected = 915
     result = parse_time(time)
-    print(f"FLAGGED {result}, EXPECTED {expected}")
+    print(f"{inspect.currentframe().f_code.co_name}: FLAGGED {result}, EXPECTED {expected}")
     assert result == expected

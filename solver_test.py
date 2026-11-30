@@ -39,6 +39,15 @@ def test_statement_clash():
     assert len(result) == 0
 
 '''
+    TEST: verifies that the base solver does not catch an indirect lie
+'''
+def test_indirect_lie():
+    case = load_case("cases/indirect_lie.json")
+    result = find_contradictions_baseline(case)
+    print(f"{inspect.currentframe().f_code.co_name}: FLAGGED {result}, EXPECTED {case.lies}")
+    assert len(result) == 0
+
+'''
     TEST: verifies that the parse_time function works
 '''
 def test_parse_time():

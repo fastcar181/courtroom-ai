@@ -50,5 +50,18 @@ def travel_ok(case, assignment, var, place):
             return False
     return True
 
+'''
+    this function gives every variable a place without breaking a rule
+'''
 def backtrack(case, domains, assignment):
-    pass
+    if len(assignment) == len(domains):
+        return True
+    # pick unassigned variable
+    var = next(v for v in domains if v not in assignment)
+    for place in domains[var]:
+        if travel_ok(case, assignment, var, place):
+            assignment[var] = place
+            if backtrack(case, domains, assignment):
+                return True
+            del assignment[var]
+    return False

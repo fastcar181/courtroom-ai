@@ -1,3 +1,5 @@
+from itertools import combinations
+
 '''
     this function compares every statement with each piece of evidence to find direct contradictions
 '''
@@ -65,3 +67,33 @@ def backtrack(case, domains, assignment):
                 return True
             del assignment[var]
     return False
+
+'''
+    this function checks whether evidence + statements can be consistent/true together
+'''
+def is_consistent(case, statements):
+    ds = domains(case.evidence + statements)
+    # empty domain check
+    if any(len(ds) == 0 for d in ds.values()):
+        return False
+    return backtrack(case, ds, {})
+
+'''
+    this function returns the suspected contradictions/lies
+    by removing statements and checking if the case is consistent
+    returns [] if no contradictions found
+'''
+def find_lies(case):
+    statements = case.statements
+    if is_consistent(case, statements):
+        return []
+    # remove statements to make a case consistent, starting with 1... and onward
+    for i in range(1, len(statements) + 1):
+        fixes = []
+        for drop in combinations(statements, i):
+            kept = [s for s in statements if s not in drop]
+            if is_consistent(case, kept):
+                fixes.append(drop)
+        if fixes:
+            return fixes
+    return None

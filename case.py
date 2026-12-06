@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
+from helper import parse_time
 
 @dataclass(frozen=True)
 class Fact:
@@ -23,10 +24,3 @@ class Case:
 def load_case(path):
     data = json.loads(Path(path).read_text())
     return Case(evidence=[Fact(*f) for f in data["evidence"]], statements=[Fact(*f) for f in data["statements"]], lies=[Fact(*f) for f in data["lies"]], travel=[tuple(t) for t in data.get("travel", [])])
-
-'''
-    this function parses time (ex. 15:00) into the number of minutes since midnight (ex. 900)
-'''
-def parse_time(time):
-    hours, minutes = time.strip().split(":")
-    return int(hours) * 60 + int(minutes)

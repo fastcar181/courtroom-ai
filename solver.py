@@ -1,8 +1,6 @@
 from itertools import combinations
 
-'''
-    this function compares every statement with each piece of evidence to find direct contradictions
-'''
+# compares every statement with each piece of evidence to find direct contradictions/lies
 def find_contradictions_baseline(case):
     found = []
     for s in case.statements:
@@ -11,10 +9,7 @@ def find_contradictions_baseline(case):
                 found.append((s, e))
     return found
 
-'''
-    this function checks the time to get from place a to place b (or vice versa)
-    using info from case
-'''
+# checks the time to get from place a to place b (or vice versa) using info from case (travel property)
 def travel_minutes(case, a, b):
     # if places a and b are the same, there's no travel time
     if a == b:
@@ -27,11 +22,9 @@ def travel_minutes(case, a, b):
             return minutes
     return 0 # otherwise no constraint
 
-'''
-    this function builds domains
-    one variable for each (person, time) pair and the possible places for each variable
-    input: facts (evidence + statements)
-'''
+# builds domains
+# variable for each (person, time) and possible places/locations for each
+# input: facts (evidence + statements)
 def domains(facts):
     places = {f.place for f in facts}
     d = {}
@@ -41,9 +34,7 @@ def domains(facts):
         d[key] &= {f.place}
     return d
 
-'''
-    this function checks that putting "var" in "place" does not clash in other places a person has been put
-'''
+# checks that putting "var" in "place" does not clash in other places a person has been put
 def travel_ok(case, assignment, var, place):
     person, time = var
     for (person2, time2), place2 in assignment.items():
@@ -52,9 +43,7 @@ def travel_ok(case, assignment, var, place):
             return False
     return True
 
-'''
-    this function gives every variable a place without breaking a rule
-'''
+# gives every variable a place without breaking a rule
 def backtrack(case, domains, assignment):
     if len(assignment) == len(domains):
         return True
@@ -68,9 +57,7 @@ def backtrack(case, domains, assignment):
             del assignment[var]
     return False
 
-'''
-    this function checks whether evidence + statements can be consistent/true together
-'''
+# checks whether evidence + statements can be consistent/true together
 def is_consistent(case, statements):
     ds = domains(case.evidence + statements)
     # empty domain check
@@ -78,12 +65,8 @@ def is_consistent(case, statements):
         return False
     return backtrack(case, ds, {})
 
-'''
-    this function returns the suspected contradictions/lies
-    by removing statements and checking if the case is consistent
-    returns [] if no contradictions found
-'''
-def find_lies(case):
+# returns the suspected contradictions/lies by removing statements + checking if the case is consistent; [] if no contradictions found
+def find_lies(case, consistent=is_consistent):
     statements = case.statements
     if is_consistent(case, statements):
         return []

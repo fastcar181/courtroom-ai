@@ -1,8 +1,8 @@
 from case import Case, Fact
 from logic import fact_to_logic, rule_travel, rule_with, apply_rules_derive, has_place_clash, find_lies_logic
 
-def make_case(evidence=(), statements=(), travel=()):
-    return Case(evidence=list(evidence), statements=list(statements), travel=list(travel))
+def make_case(name="", evidence=(), statements=(), travel=()):
+    return Case(name=name, evidence=list(evidence), statements=list(statements), travel=list(travel))
 
 PARK_HOME_30 = [("park", "home", 30)]
 
@@ -16,6 +16,7 @@ def test_with_place_becomes_with_tuple():
 
 def test_travel_rule_derives_not_at_when_gap_too_short():
     case = make_case(
+        name="travel_rule_derives_not_at_when_gap_too_short",
         evidence=[Fact("alice", "15:00", "park")],
         statements=[Fact("alice", "15:15", "home")],
         travel=PARK_HOME_30,
@@ -25,6 +26,7 @@ def test_travel_rule_derives_not_at_when_gap_too_short():
 
 def test_travel_rule_allows_exact_travel_time():
     case = make_case(
+        name="travel_rule_allows_exact_travel_time",
         evidence=[Fact("alice", "15:00", "park")],
         statements=[Fact("alice", "15:30", "home")],
         travel=PARK_HOME_30,
@@ -35,6 +37,7 @@ def test_travel_rule_allows_exact_travel_time():
 
 def test_travel_rule_one_minute_short_is_ruled_out():
     case = make_case(
+        name="travel_rule_one_minute_short_is_ruled_out",
         evidence=[Fact("alice", "15:00", "park")],
         statements=[Fact("alice", "15:29", "home")],
         travel=PARK_HOME_30,
@@ -55,6 +58,7 @@ def test_with_rule_works_in_reverse():
 
 def test_forward_chain_settles():
     case = make_case(
+        name="forward_chain_settles",
         evidence=[Fact("alice", "15:00", "park")],
         statements=[Fact("alice", "15:15", "home")],
         travel=PARK_HOME_30,
@@ -93,6 +97,7 @@ def test_logic_no_statements_means_no_lies():
 def test_logic_catches_indirect_lie():
     lie = Fact("alice", "15:15", "home")
     case = make_case(
+        name="logic_catches_indirect_lie",
         evidence=[Fact("alice", "15:00", "park")],
         statements=[lie],
         travel=PARK_HOME_30,
@@ -101,6 +106,7 @@ def test_logic_catches_indirect_lie():
 
 def test_logic_no_false_alarm_at_exact_travel_time():
     case = make_case(
+        name="logic_no_false_alarm_at_exact_travel_time",
         evidence=[Fact("alice", "15:00", "park")],
         statements=[Fact("alice", "15:30", "home")],
         travel=PARK_HOME_30,
@@ -110,6 +116,7 @@ def test_logic_no_false_alarm_at_exact_travel_time():
 def test_logic_catches_with_chain():
     liar = Fact("alice", "15:00", "home")
     case = make_case(
+        name="logic_catches_with_chain",
         evidence=[Fact("bob", "15:00", "park")],
         statements=[Fact("alice", "15:00", "with:bob"), liar],
     )

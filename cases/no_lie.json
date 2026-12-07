@@ -1,4 +1,5 @@
 {
+    "name": "no_lie",
     "evidence": [
         ["alice", "00:00", "park"],
         ["john", "15:00", "restaurant"],

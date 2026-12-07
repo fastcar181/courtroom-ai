@@ -1,4 +1,5 @@
 {
+    "name": "travel_one_short",
     "evidence": [["alice", "15:00", "park"]],
     "statements": [["alice", "15:29", "home"]],
     "travel": [["park", "home", 30]],

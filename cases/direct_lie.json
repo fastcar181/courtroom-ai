@@ -1,4 +1,5 @@
 {
+    "name": "direct_lie",
     "evidence": [
         ["alice", "00:00", "park"]
     ],

@@ -1,4 +1,5 @@
 {
+    "name": "chain_with",
     "evidence": [["john", "15:00", "park"]],
     "statements": [
         ["alice", "15:00", "with:bob"],

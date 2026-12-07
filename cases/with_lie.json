@@ -1,4 +1,5 @@
 {
+    "name": "with_lie",
     "evidence": [["bob", "15:00", "park"]],
     "statements": [["alice", "15:00", "with:bob"], ["alice", "15:00", "home"]],
     "lies": [["alice", "15:00", "home"]],

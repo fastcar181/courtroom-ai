@@ -1,11 +1,12 @@
 {
     "evidence": [
-        ["grace", "00:00", "park"]
+        ["alice", "00:00", "park"]
     ],
     "statements": [
-        ["grace", "00:00", "home"]
+        ["alice", "00:00", "home"]
     ],
     "lies": [
-        ["grace", "00:00", "home"]
-    ]
+        ["alice", "00:00", "home"]
+    ],
+    "note": "Alice was at the park but claims she was at home."
 }

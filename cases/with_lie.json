@@ -1,0 +1,6 @@
+{
+    "evidence": [["bob", "15:00", "park"]],
+    "statements": [["alice", "15:00", "with:bob"], ["alice", "15:00", "home"]],
+    "lies": [["alice", "15:00", "home"]],
+    "note": "Alice says she was with Bob, and Bob was at the park, so she can't have been home. The logic solver chains with + at to derive at(alice, park) and finds the clash."
+}

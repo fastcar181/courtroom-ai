@@ -1,11 +1,11 @@
 {
     "evidence": [],
     "statements": [
-        ["grace", "15:00", "park"],
-        ["grace", "15:00", "home"]
+        ["jennifer", "15:00", "park"],
+        ["jennifer", "15:00", "home"]
     ],
     "lies": [
-        ["grace", "15:00", "home"]
+        ["jennifer", "15:00", "home"]
     ],
-    "note": "John says Grace was at the park at 3pm. Tom says she was home at 3pm. No evidence settles it, so a solver can detect the clash but cannot tell who is lying. The answer key picks Tom's claim as the intended lie."
+    "note": "John says Jennifer was at the park at 3pm. Someone claims she was home at 3pm. No evidence settles it, so a solver can detect the clash but cannot tell who is lying."
 }

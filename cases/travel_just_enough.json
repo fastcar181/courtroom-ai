@@ -1,0 +1,7 @@
+{
+    "evidence": [["alice", "15:00", "park"]],
+    "statements": [["alice", "15:30", "home"]],
+    "travel": [["park", "home", 30]],
+    "lies": [],
+    "note": "30 minutes elapsed and the trip takes 30, so this is possible. Nothing should be flagged."
+}

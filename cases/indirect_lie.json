@@ -1,14 +1,15 @@
 {
     "evidence": [
-        ["grace", "00:00", "park"]
+        ["alice", "00:00", "park"]
     ],
     "statements": [
-        ["grace", "00:15", "home"]
+        ["alice", "00:15", "home"]
     ],
     "travel": [
         ["park", "home", 30]
     ],
     "lies": [
-        ["grace", "00:15", "home"]
-    ]
+        ["alice", "00:15", "home"]
+    ],
+    "note": "Alice was at the park at midnight. Alice claims she was at home at 12:15. It is known that the distance between the park and home is 30 minutes. Therefore, Alice is lying about being at home at 12:15 AM."
 }

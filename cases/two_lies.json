@@ -1,14 +1,15 @@
 {
     "evidence": [
-        ["grace", "00:00", "park"],
+        ["jennifer", "00:00", "park"],
         ["john", "15:00", "restaurant"]
     ],
     "statements": [
-        ["grace", "00:00", "home"],
+        ["jennifer", "00:00", "home"],
         ["john", "15:00", "home"]
     ],
     "lies": [
-        ["grace", "00:00", "home"],
+        ["jennifer", "00:00", "home"],
         ["john", "15:00", "home"]
-    ]
+    ],
+    "note": "Two separate lies were made. Both should be flagged."
 }

@@ -1,0 +1,7 @@
+{
+    "evidence": [["alice", "15:00", "park"]],
+    "statements": [["alice", "15:29", "home"]],
+    "travel": [["park", "home", 30]],
+    "lies": [["alice", "15:29", "home"]],
+    "note": "Only 29 minutes elapsed, so the trip is impossible."
+}

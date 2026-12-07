@@ -1,0 +1,10 @@
+{
+    "evidence": [["john", "15:00", "park"]],
+    "statements": [
+        ["alice", "15:00", "with:bob"],
+        ["bob", "15:00", "with:john"],
+        ["alice", "15:00", "home"]
+    ],
+    "lies": [["alice", "15:00", "home"]],
+    "note": "John is at the park, Bob was with John, Alice was with Bob, so Alice was at the park. Needs two rounds of rule application."
+}

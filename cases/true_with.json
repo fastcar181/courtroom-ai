@@ -1,0 +1,6 @@
+{
+    "evidence": [["bob", "15:00", "park"]],
+    "statements": [["alice", "15:00", "with:bob"], ["alice", "15:00", "park"]],
+    "lies": [],
+    "note": "Alice says she was with Bob and at the park, and Bob was at the park. All consistent."
+}

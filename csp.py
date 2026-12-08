@@ -75,7 +75,7 @@ def prune(case, domains, assignment, var, place):
         if not remaining_options:
             return None # no valid place remains for this (person, time) pair
         pruned_domains[other_var] = remaining_options
-        return pruned_domains
+    return pruned_domains
 
 # core csp algorithm
 def solve(case, domains, use_forward_checking, use_mrv, stats):

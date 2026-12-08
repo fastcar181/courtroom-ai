@@ -1,6 +1,6 @@
 from collections import defaultdict
 from itertools import product
-from csp import allowed_places, collect_places
+from csp.csp import allowed_places, collect_places
 
 NOISE = 0.02
 DEFAULT_RELIABILITY_WITNESS = 0.50

@@ -1,5 +1,5 @@
-from case import Case, Fact
-from logic import fact_to_logic, rule_travel, rule_with, apply_rules_derive, has_place_clash, find_lies_logic
+from utils.case import Case, Fact
+from logic.logic import fact_to_logic, rule_travel, rule_with, apply_rules_derive, has_place_clash, find_lies_logic
 
 def make_case(name="", evidence=(), statements=(), travel=()):
     return Case(name=name, evidence=list(evidence), statements=list(statements), travel=list(travel))

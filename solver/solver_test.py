@@ -1,5 +1,5 @@
-from case import load_case, parse_time
-from solver import find_contradictions_baseline
+from utils.case import load_case, parse_time
+from solver.solver import find_contradictions_baseline
 import inspect
 
 # verifies that the base solver catches a contradictory statement with evidence

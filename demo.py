@@ -9,7 +9,7 @@ from utils.helper import minutes_to_time
 from bayes.bayes import analyze, DEFAULT_RELIABILITY_WITNESS
 
 def format_fact(fact):
-    return f"{fact.person:6} {minutes_to_time(fact.time)}  {fact.place}"
+    return f"[{fact.source}] {fact.person:6} {minutes_to_time(fact.time)}  {fact.place}"
 
 def suspects(fixes):
     return sorted({format_fact(s) for fix in (fixes or []) for s in fix})

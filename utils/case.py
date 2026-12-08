@@ -3,6 +3,15 @@ import json
 from pathlib import Path
 from utils.helper import parse_time
 
+# different types of evidence with their respective reliability
+EVIDENCE_TYPES = {
+    "photographic": 0.90,
+    "physical": 0.85,
+    "documentary": 0.70,
+    "digital": 0.65
+}
+DEFAULT_RELIABILITY_EVIDENCE = 0.60
+
 @dataclass(frozen=True)
 class Fact:
     person: str

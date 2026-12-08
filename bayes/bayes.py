@@ -1,11 +1,10 @@
 from collections import defaultdict
 from itertools import product
 from csp.csp import allowed_places, collect_places
+from utils.case import EVIDENCE_TYPES, DEFAULT_RELIABILITY_EVIDENCE
 
 NOISE = 0.02
 DEFAULT_RELIABILITY_WITNESS = 0.50
-EVIDENCE_RELIABILITY = {"photographic": 0.90, "physical": 0.80}
-DEFAULT_RELIABILITY_EVIDENCE = 0.60
 
 def likelihood(allowed, place, correct_probability):
     return correct_probability if place in allowed else 1 - correct_probability

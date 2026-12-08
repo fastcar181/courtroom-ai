@@ -6,6 +6,7 @@ from solver import find_contradictions_baseline
 from csp import find_lies_csp
 from logic import find_lies_logic
 from helper import minutes_to_time
+from bayes import analyze, DEFAULT_RELIABILITY_WITNESS
 
 def format_fact(fact):
     return f"{fact.person:6} {minutes_to_time(fact.time)}  {fact.place}"
@@ -53,6 +54,18 @@ def cmd_play(args):
     for name, found in run_solvers(case).items():
         print(f"{name:9}: {found if found else 'no contradiction found'}")
 
+def cmd_bayes(args):
+    case = load_case(args.file)
+    print_case(case)
+    result = analyze(case)
+    print("\nWITNESS TRUST (before -> after)")
+    for name, p in sorted(result["trust"].items()):
+        before = case.witnesses[name].reliability if name in case.witnesses else DEFAULT_RELIABILITY_WITNESS
+        print(f"    {name:8} {before:.2f} -> {p:.2f}")
+    print("\nCHANCE EACH STATEMENT IS FALSE")
+    for fact, p in sorted(result["lie_probability"], key=lambda pair: -pair[-1]):
+        print(f"    {p:5.0%} {format_fact(fact)}    (said by {fact.source or 'unknown'})")
+
 parser = argparse.ArgumentParser()
 sub = parser.add_subparsers(required=True)
 p = sub.add_parser("solve")
@@ -60,5 +73,8 @@ p.add_argument("file")
 p.set_defaults(func=cmd_solve)
 p = sub.add_parser("play")
 p.set_defaults(func=cmd_play)
+p = sub.add_parser("bayes")
+p.add_argument("file")
+p.set_defaults(func=cmd_bayes)
 args = parser.parse_args()
 args.func(args)

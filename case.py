@@ -16,9 +16,9 @@ class Fact:
 
 @dataclass
 class Case:
-    name: str
     evidence: list # facts assumed to be true
     statements: list # claims by witnesses
+    name: str = ""
     lies: list = field(default_factory=list) # answer key
     travel: list = field(default_factory=list) # (p1, p2, travel minutes between p1 and p2)
 

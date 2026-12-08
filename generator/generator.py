@@ -2,9 +2,9 @@ import json
 import random
 import time
 from pathlib import Path
-from case import Case, Fact
-from helper import parse_time, minutes_to_time
-from csp import find_lies_csp
+from utils.case import Case, Fact
+from utils.helper import parse_time, minutes_to_time
+from csp.csp import find_lies_csp
 
 PEOPLE = ["alice", "bob", "david", "michael", "jennifer"]
 PLACES = ["home", "park", "library", "restaurant", "office"]

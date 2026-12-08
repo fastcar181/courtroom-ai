@@ -1,4 +1,4 @@
-from solver import travel_minutes, find_lies
+from solver.solver import travel_minutes, find_lies
 
 def collect_places(case, facts):
     # get each place mentioned in case

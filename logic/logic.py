@@ -1,4 +1,4 @@
-from solver import find_lies, travel_minutes
+from solver.solver import find_lies, travel_minutes
 
 # converts fact objects to tuples for logic rules
 def fact_to_logic(facts):

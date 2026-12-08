@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
-from helper import parse_time
+from utils.helper import parse_time
 
 @dataclass(frozen=True)
 class Fact:

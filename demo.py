@@ -1,12 +1,12 @@
 import argparse
 import random
 from pathlib import Path
-from case import load_case
-from solver import find_contradictions_baseline
-from csp import find_lies_csp
-from logic import find_lies_logic
-from helper import minutes_to_time
-from bayes import analyze, DEFAULT_RELIABILITY_WITNESS
+from utils.case import load_case
+from solver.solver import find_contradictions_baseline
+from csp.csp import find_lies_csp
+from logic.logic import find_lies_logic
+from utils.helper import minutes_to_time
+from bayes.bayes import analyze, DEFAULT_RELIABILITY_WITNESS
 
 def format_fact(fact):
     return f"{fact.person:6} {minutes_to_time(fact.time)}  {fact.place}"

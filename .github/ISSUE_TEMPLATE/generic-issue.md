@@ -1,7 +1,7 @@
 ---
 name: Generic-Issue
 about: Generic Issue template.
-title: 'feat/fix(#): Title'
+title: 'feat/fix/refactor/chore: Title'
 labels: ''
 assignees: ''
 

@@ -69,6 +69,22 @@ def summarize(df):
     table["catch_rate"] = (table.caught/table.planted).where(table.planted > 0)
     return table
 
+# compare the number of nodes that are searched for each csp variant
+def csp_ablation_study(cases):
+    rows = []
+    for label, forward_checking, mrv in [("plain", False, False), ("forward checking", True, False), ("forward checking + MRV", True, True)]:
+        checker = make_csp_checker(forward_checking, mrv)
+        start = time.perf_counter()
+        answers = [find_lies(case, consistent=checker) for case in cases]
+        rows.append({
+            "variant": label,
+            "nodes": checker.stats["nodes"],
+            "seconds": time.perf_counter() - start,
+            "answers": str(answers)
+        })
+    assert len({row["answers"] for row in rows}) == 1, "csp variants bug"
+    return pd.DataFrame(rows).drop(columns="answers")
+
 # generate a chart comparing the catch rate of direct and
 # indirect lies for each solver and group of cases
 def chart_catch_rate(summary):
@@ -81,6 +97,14 @@ def chart_catch_rate(summary):
     plt.savefig(RESULTS / "catch_rate.png", dpi=150)
     plt.close()
 
+def chart_nodes(ablation):
+    ablation.plot(kind="bar", x="variant", y="nodes", legend=False, rot=0)
+    plt.ylabel("search nodes visited")
+    plt.title("csp search variants")
+    plt.tight_layout()
+    plt.savefig(RESULTS / "csp_nodes.png", dpi=150)
+    plt.close()
+
 if __name__ == "__main__":
     rows = run_folder("cases/handwritten", "handwritten") + run_folder("cases/generated", "generated")
     df = pd.DataFrame(rows)
@@ -88,4 +112,10 @@ if __name__ == "__main__":
     summary = summarize(df)
     summary.to_csv(RESULTS / "summary.csv", index=False) # export summary
     print(summary.round(3).to_string(index=False))
+    generated = [load_case(p) for p in sorted(Path("cases/generated").glob("*.json"))]
+    handwritten = [load_case(p) for p in sorted(Path("cases/handwritten").glob("*.json"))]
+    csp_ablation = csp_ablation_study(generated)
+    csp_ablation.to_csv(RESULTS / "csp_ablation.csv", index=False)
+    print(csp_ablation)
     chart_catch_rate(summary)
+    chart_nodes(csp_ablation)

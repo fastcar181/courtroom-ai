@@ -17,6 +17,7 @@ RESULTS.mkdir(exist_ok=True)
 SEED = 148
 
 def flatten(fixes):
+    # combines all group of suspects into one flattened set
     return {suspect for fix in (fixes or []) for suspect in fix}
 
 SOLVERS = {
@@ -27,15 +28,19 @@ SOLVERS = {
 }
 
 def run_folder(folder, group, solvers=SOLVERS):
-    rows = []
+    rows = [] # store results
+    # get all files ending in.json inside the folder
     for path in sorted(Path(folder).glob("*.json")):
+        # retrieve the lie type (direct, indirect)
         lie_type = json.loads(path.read_text()).get("lie_type", "handwritten")
         case = load_case(path)
         lies = set(case.lies)
+        # run each solver
         for name, solver in solvers.items():
             start = time.perf_counter()
             suspects = solver(case)
-            seconds = time.perf_counter() - start
+            seconds = time.perf_counter() - start # measure time for solver to complete
+            # evaluation results
             rows.append({
                 "group": group,
                 "case": case.name,
@@ -43,13 +48,14 @@ def run_folder(folder, group, solvers=SOLVERS):
                 "solver": name,
                 "num_statements": len(case.statements),
                 "num_lies": len(lies),
-                "caught": len(lies & suspects),
-                "extra": len(suspects-lies),
+                "caught": len(lies & suspects), # find elements that appear in both sets
+                "extra": len(suspects-lies), # find what's been identified as a lie but wasn't
                 "exact": suspects == lies,
                 "seconds": seconds
             })
     return rows
 
+# group results
 def summarize(df):
     table = df.groupby(["group", "lie_type", "solver"]).agg(
         cases=("case", "count"),
@@ -59,12 +65,27 @@ def summarize(df):
         exact_rate=("exact", "mean"),
         avg_ms=("seconds", lambda s: 1000*s.mean())
     ).reset_index()
+    # proportions of actual lies solver managed to identify with guard to avoid division by 0
     table["catch_rate"] = (table.caught/table.planted).where(table.planted > 0)
     return table
 
-rows = run_folder("cases/handwritten", "handwritten") + run_folder("cases/generated", "generated")
-df = pd.DataFrame(rows)
-df.to_csv(RESULTS / "per_case.csv", index=False)
-summary = summarize(df)
-summary.to_csv(RESULTS / "summary.csv", index=False)
-print(summary.round(3).to_string(index=False))
+# generate a chart comparing the catch rate of direct and
+# indirect lies for each solver and group of cases
+def chart_catch_rate(summary):
+    gen = summary[(summary.group == "generated") & (summary.planted > 0)]
+    pivot = gen.pivot(index="solver", columns="lie_type", values="catch_rate")
+    pivot.plot(kind="bar", ylim=(0, 1.05), rot=0)
+    plt.ylabel("fraction of planted lies caught")
+    plt.title("Catch rate by solver and lie type (generated cases)")
+    plt.tight_layout()
+    plt.savefig(RESULTS / "catch_rate.png", dpi=150)
+    plt.close()
+
+if __name__ == "__main__":
+    rows = run_folder("cases/handwritten", "handwritten") + run_folder("cases/generated", "generated")
+    df = pd.DataFrame(rows)
+    df.to_csv(RESULTS / "per_case.csv", index=False)
+    summary = summarize(df)
+    summary.to_csv(RESULTS / "summary.csv", index=False) # export summary
+    print(summary.round(3).to_string(index=False))
+    chart_catch_rate(summary)

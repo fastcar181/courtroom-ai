@@ -11,6 +11,7 @@ from csp.csp import find_lies_csp, make_csp_checker
 from logic.logic import find_lies_logic
 from bayes.bayes import analyze
 from generator import make_case
+import logic.logic as logic_module
 
 RESULTS = Path("results")
 RESULTS.mkdir(exist_ok=True)
@@ -72,18 +73,42 @@ def summarize(df):
 # compare the number of nodes that are searched for each csp variant
 def csp_ablation_study(cases):
     rows = []
+    # go thru each csp variant
+    # plain, fc, fc + mrv
     for label, forward_checking, mrv in [("plain", False, False), ("forward checking", True, False), ("forward checking + MRV", True, True)]:
-        checker = make_csp_checker(forward_checking, mrv)
+        checker = make_csp_checker(forward_checking, mrv) # fresh checker for variant
         start = time.perf_counter()
-        answers = [find_lies(case, consistent=checker) for case in cases]
+        answers = [find_lies(case, consistent=checker) for case in cases] # run csp solver on each case
+        # results from study
         rows.append({
             "variant": label,
-            "nodes": checker.stats["nodes"],
-            "seconds": time.perf_counter() - start,
+            "nodes": checker.stats["nodes"], # total search nodes explored across all cases
+            "seconds": time.perf_counter() - start, # total execution time across all cases
             "answers": str(answers)
         })
-    assert len({row["answers"] for row in rows}) == 1, "csp variants bug"
+    assert len({row["answers"] for row in rows}) == 1, "csp variants bug" # each csp variant should produce the same answer
     return pd.DataFrame(rows).drop(columns="answers")
+
+def logic_ablation_study(cases):
+    all_rules = list(logic_module.RULES)
+    # create configs w/ all the rules and removing each rule indvidually
+    configs = [("all rules", all_rules)] + [(f"without {rule.__name__}", [r for r in all_rules if r is not rule]) for rule in all_rules]
+    rows = []
+    try:
+        for label, rules in configs:
+            logic_module.RULES = rules
+            planted = caught = extra = 0
+            # evaluate current config against all cases
+            for case in cases:
+                lies, suspects = set(case.lies), flatten(find_lies_logic(case))
+                planted += len(lies)
+                caught += len(lies & suspects)
+                extra += len(suspects - lies)
+            rows.append({"rules": label, "caught": caught, "planted": planted, "false_alarms": extra})
+    finally:
+        # after experiment, restore original rules
+        logic_module.RULES = all_rules
+    return pd.DataFrame(rows)
 
 # generate a chart comparing the catch rate of direct and
 # indirect lies for each solver and group of cases
@@ -115,7 +140,10 @@ if __name__ == "__main__":
     generated = [load_case(p) for p in sorted(Path("cases/generated").glob("*.json"))]
     handwritten = [load_case(p) for p in sorted(Path("cases/handwritten").glob("*.json"))]
     csp_ablation = csp_ablation_study(generated)
+    logic_ablation = logic_ablation_study(handwritten)
     csp_ablation.to_csv(RESULTS / "csp_ablation.csv", index=False)
     print(csp_ablation)
+    logic_ablation.to_csv(RESULTS / "logic_ablation.csv", index=False)
+    print(logic_ablation)
     chart_catch_rate(summary)
     chart_nodes(csp_ablation)

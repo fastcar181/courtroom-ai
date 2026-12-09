@@ -23,7 +23,7 @@ def collect_observations(case, statements, places):
         # logic handles relationships
         if fact.place.startswith("with:"):
             continue
-        q = EVIDENCE_RELIABILITY.get(fact.source, DEFAULT_RELIABILITY_EVIDENCE)
+        q = EVIDENCE_TYPES.get(fact.source, DEFAULT_RELIABILITY_EVIDENCE)
         by_variable[(fact.person, fact.time)]["evidence"].append((allowed_places(fact.place, place_set), q))
     for i, fact in enumerate(statements):
         if fact.place.startswith("with:"):

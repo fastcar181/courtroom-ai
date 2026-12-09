@@ -1,0 +1,10 @@
+{
+  "name": "ranked_witnesses",
+  "witnesses": {"bob": 0.9, "carol": 0.5},
+  "evidence": [],
+  "statements": [
+    ["alice", "15:00", "park", "bob"],
+    ["alice", "15:00", "home", "carol"]
+  ],
+  "lies": [["alice", "15:00", "home"]]
+}

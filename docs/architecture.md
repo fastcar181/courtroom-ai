@@ -47,8 +47,13 @@ This is an AI method used to model each witness's truthfulness and each person's
 `analyze(case, statements=None)` performs the main Bayesian analysis to estimate witness reliability, possible locations, and the probability that each statement is a lie. It collects and organizes the observations. It considers every possible combination of witnesses being truthful or dishonest. For each combination, it calculates how likely the evidence and claims are under that assumption, taking witness reliability and observation noise into account. These likelihoods are used to calculate posterior probabilities for each witness's truthfulness and each person's possible location. Finally, it uses the location probabilities to estimate the probability that each claim is false. It returns the witness trust probabilities, location probabilities, and statement lie probabilities.
 
 ### 2. Generator
-#### Generator
-`generator.py` invents a true story, derives evidence and truthful statements from it, plants one lie, and keeps the case only if the CSP solver can find the planted lie.
+`generator.py`
+Generates random cases.\
+`make_travel(rng)` generates random travel times every pair of locations. It selects a random travel time of 30, 45, or 60 minutes.\
+`travel_between(travel_table, place_a, place_b)` searches the travel table for the travel time between places a and b. Order does not matter.\
+`make_case(rng, n_people, n_times, name)` constructs a case. It selects random people and times. It generates a random location for every person at every selected time. This creates the true story. A subset of the true story is selected to be the evidence. Statements are created that agree with the story. One of the statements is deliberately fabricated into a lie.\
+`works(data)` converts the dictionary into the project's `Case` and `Fact` objects. It passes the case to `find_lies_csp()` to determine whether the CSP solver identifies the planted lie.\
+`generate(n, seed)` generates and saves *n* valid cases. Only valid cases are written to JSON files.
 
 ## Testing + Validation
 ### Experiments

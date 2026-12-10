@@ -2,15 +2,57 @@
 This doc is a detailed explanation of the concepts and methods used in this project. This doc is meant to be a representation of what I learned conceptually rather than specific implementation details. Please see `docs/architecture.md` for comprehensive details on the Python implementation.
 
 ## Constraint Satisfaction Problem (CSP)
-Looking into building a courtroom/murder-mystery project, CSP was the method that kept appearing.
-* MRV
-* Forward checking
+### Description
+Constraint Satisfaction Problems (CSPs) is a special kind of search problem. CSPs include three defining factors:
+1. **Variables**: A set of *N* variables *X<sub>1</sub> ... X<sub>N</sub>* where each variable can take on **one** value from a set of values.
+2. **Domain**: A set of *d* values *x<sub>1</sub> ... x<sub>d</sub>* which are the possible values a variable can take on.
+3. **Constraints**: The defined restrictions on what variables can be assigned what values.
+
+### Solution
+CSPs use a **backtracking search** algorithm which uses a **depth-first search (DFS)** strategy. Assignment order doesn't change the answer. The search assigns one variable per level.
+
+### Backtracking Improvements
+1. **Forward Checking (FC)**: FC is an inference/filtering heuristic. Whenever a value is assigned to a variable *X<sub>i</sub>*, the domains of unassigned variables that share and violate a constraint are pruned. So, when a new variable is assigned a value, FC prunes the domains of unassigned variables. This prevents unnecessary backtracking. 
+2. **Minimum Remaining Value (MRV)**: MRV is an ordering heuristic. When deciding which variable to assign next, the MRV policy chooses the unassigned variable with the fewest valid remaining values. This selected variable is more likely to run out of possible values and backtrack. The goal is to fail fast and catch dead ends early if a variable cannot be assigned.
+
+### Examples
+* **Sudoku**
+* **N-Queens**: Place *N* queens on an *NxN* chessboard such that no two queens are attacking each other.
+* **Map Colouring**: Each region is a variable, the set of colours is the domain, and the constraint is that no neighbouring regions can share the same colour.
+
+### In this Project
+* **Variables**: One per (person, time) pair, e.g. (alice, 15:00)
+* **Domains**: The places that could be true. Evidence and statements narrow them (unary constraints): `home` means exactly home, `home|park` means either, and `!home` means anywhere except home.
+* **Binary Constraint**: The same person at two times needs enough time to travel between two places.
+* **Satisfiable or Not**: The CSP only answers whether all can be true at once to find *who* is potentially lying, `find_lies` removes statements in the smallest gorups first until CSP becomes satisfiable.
+* **Structure**: Constraints only link one person's variables, so the problem splits into small independent puzzles.
+* **Worked Example**: In `cases/handwritten/indirect_lie.json`, the evidence says alice was at the park at midnight. Alice claims she was home a quarter after midnight. It takes half an hour to go from the park to home. The domains are `(alice, 15:00) = {park}` and `(alice, 15:15) = {home}`. The time gap is 15 minutes, which is less than 30, so no assignment works and the case is inconsistent. Removin the statement makes it consistent, so that statement is a suspected contradiction. With forward checking, assigning the park at 15:00 immediately empties the 15:15 domain, so the dead end is found without searching deeper.
+
 ### Sources
-https://inst.eecs.berkeley.edu/~cs188/textbook/csp/csps.html \
+https://inst.eecs.berkeley.edu/~cs188/textbook/csp/ \
 https://www.geeksforgeeks.org/artificial-intelligence/constraint-satisfaction-problems-csp-in-artificial-intelligence/
 
 ## Logic
+### Description
+Logic represents what is known as *facts* then applies *if-then* rules to derive new facts. A contradiction is a derived set of facts that can't hold simultaneously. Here, facts are tuples such as `(at, alice, 15:00, park)` and `(with, alice, 15:00, bob)`.
+
+### Solution
+1. **Forward Chaining**: Forward Chaining is data-driven. Start with the known facts, apply every defined logic rule, add what's derived, and repeat until a fall pass adds nothing new. It terminates because the set of possible facts is finite and the known set only grows. 
+
+### In this Project
+* **Travel**: If a person A is at X at time , they can't be at Y at time t' when |t - t'| is less than the known trip time from X to Y.
+* **With**: If A is with B at time t, A is wherever B is (and vice versa).
+* **Clash**: The same person at two places at once, or a person being `at` and `not_at` the same place at a time t.
+* **Worked Example 1**: `(at, alice, 15:00, park)` plus a 30-minute trip derives `(not_at, alice, 15:15, home)`. That conflicts with the statement `(at, alice, 15:15, home)`.
+* **Worked Example 2**: `(at, bob, 15:00, park)` and `(with, alice, 15:00, bob)` derive `(at, alice, 15:00, park)` in the first pass. That derivation clashes with her claim of being at home.
+
 ### Sources
+https://inst.eecs.berkeley.edu/~cs188/textbook/logic/
 
 ## Bayesian Network
+### Description
+### Solution
+### Heuristics
+### Examples
 ### Sources
+https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/

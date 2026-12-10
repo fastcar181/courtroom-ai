@@ -51,8 +51,26 @@ https://inst.eecs.berkeley.edu/~cs188/textbook/logic/
 
 ## Bayesian Network
 ### Description
+Bayesian Networks is a probabilistic approach to reasoning under uncertainty. Rather than determining whether something is strictly true or false, it calculates the probability that a hypothesis is true given the available evidence. It uses **Bayes' Theorem**: $P(H|E) = \frac{P(E|H)P(H)}{P(E)}$ where:
+* **P(H|E)**: The **posterior probability**, or the probability that a hypothesis is true given the evidence.
+* **P(E|H)**: The **likelihood**, or the probability of observing the evidence if the hypothesis is true.
+* **P(H)**: The **prior probability**, or the initial probability of the hypothesis before considering the evidence.
+* **P(E)**: The **evidence probability**, which normalizes the result so that the posterior probabilities sum to 1.\
+When new evidence is considered, the probability of each hypothesis is updated.
+
 ### Solution
-### Heuristics
-### Examples
+1. **Prior Probabilities**: Assign initial probabilities to the possible hypotheses. These represent what is believed before considering the available observations.
+2. **Likelihood**: Evaluate how likely each observation would be under each hypothesis.
+3. **Posterior Probabilities**: Combine the prior probabilities and likelihoods using Bayes' theorem to obtain updated probabilities.
+4. **Normalization**: Normalize the probabilities to form a valid probability distribution.
+### In this Project
+* **Reliability**: A witness and evidence's *reliability* is taken into account. Not everything is equally trustworthy. This allows the model to distinguish between reliable sources, unreliable sources, and unknown sources with a default reliability.
+* **Hypotheses**: Each possible location of a (person, time) pair is treated as a hypothesis.
+* **Prior**: Each possible location initially receives an equal prior probability, assuming no location is initially preferred.
+* **Evidence**: Different categories of evidence contribute likelihoods based on its predefined reliability. More reliable evidence has a greater influence on the resulting probabilities.
+* **Witness Reliability**: Each witness has a probability of being truthful.
+* **Noise**: Witness staetments are not perfectly accurate. Adds uncertainty.
+* **Worked Example**: Alice claims she was at home at 15:00, but a photograph suggests that she was at the park. There are two possible locations for Alice at 15:00: home or the park. Initially, the home and park probabilities are equally 0.5. Photographic evidence has a reliability of 0.98. Thus, the likelihood of observing this evidence is much higher if Alice was actually at the park. The model also considers Alice's witness reliability and whether she is telling the truth of lying. If Alice has a high reliability, her statement is likely to be correct. If she has a low reliability, her statement is likely incorrect. The model calculates the posterior probability that Alice was at the park or at home, the probability that Alice is truthful, and the probability that Alice's statement is a lie.
+
 ### Sources
 https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/

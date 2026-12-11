@@ -10,6 +10,17 @@ This is a terminal-based program that generates and solves courtroom cases using
 `csp/` contains the implementation for CSP.\
 `logic/` contains the implementation for logic.\
 `solver/` contains the implementation for the baseline solver (not an AI method).
+| Capability | Baseline | CSP | Logic | Bayes |
+| --- | --- | --- | --- | --- |
+| Statement vs evidence, same person and time | Yes | Yes | Yes | Yes |
+| Statement vs statement (no evidence) | No | Yes | Yes | Yes |
+| Travel-time constraints | No | Yes | Yes | No |
+| `with:` relationships | No | No | Yes | No |
+| `a\|b`statements | No | Yes | No | Yes |
+| `!place` statements | No | Yes | Yes | Yes |
+| Probabilities, witness reliability, evidence types | No | No | No | Yes |
+| Names the single liar when it's a tie | No | No | No | Yes |
+
 ### Other
 `cases/` contains the handwritten and generated court cases in their respective subdirectories. Refer to them for the general structure of a case in JSON format.\
 `docs/` contains comprehensive documentation that are not required but would provide extra context.\

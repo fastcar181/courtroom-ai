@@ -27,13 +27,16 @@ def find_lies(case, consistent):
     statements = case.statements
     if consistent(case, statements):
         return []
-    # remove statements to make a case consistent, starting with 1... and onward
+    # find smallest group of statements to remove to make case consistent
     for i in range(1, len(statements) + 1):
         fixes = []
+        # generate every possible combination of i statements to remove
         for drop in combinations(statements, i):
             kept = [s for s in statements if s not in drop]
+            # if case is consistent, the removed i statements were the problem
             if consistent(case, kept):
                 fixes.append(drop)
+        # return minimum number of removals
         if fixes:
             return fixes
     return None

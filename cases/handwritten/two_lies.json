@@ -1,8 +1,8 @@
 {
     "name": "two_lies",
     "evidence": [
-        ["jennifer", "00:00", "park"],
-        ["john", "15:00", "restaurant"]
+        ["jennifer", "00:00", "park", "photographic"],
+        ["john", "15:00", "restaurant", "photographic"]
     ],
     "statements": [
         ["jennifer", "00:00", "home"],

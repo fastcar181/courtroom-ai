@@ -1,7 +1,7 @@
 {
     "name": "direct_lie",
     "evidence": [
-        ["alice", "00:00", "park"]
+        ["alice", "00:00", "park", "photographic"]
     ],
     "statements": [
         ["alice", "00:00", "home"]

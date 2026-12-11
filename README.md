@@ -28,7 +28,7 @@ This is a terminal-based program that generates and solves courtroom cases using
 `utils/` contains general files.
 
 ## Run
-To run the application, make sure you are in the project's root folder.
+To run the application, make sure you are in the project's root folder. Make sure you install the requirements in a virtual environment with `pip install -r requirements.txt`.
 ### Generator
 Run `python generator.py` which will generate a specified number of cases (defined in `generator.py`) and save them to `cases/generated`.\
 NOTE: Run the generator first before running the demo and experiments since some use generated cases.

@@ -4,7 +4,7 @@ from csp.csp import allowed_places, collect_places
 from utils.case import EVIDENCE_TYPES, DEFAULT_RELIABILITY_EVIDENCE
 
 NOISE = 0.02
-DEFAULT_RELIABILITY_WITNESS = 0.50
+DEFAULT_RELIABILITY_WITNESS = 0.80
 
 # calculates likelihood of an observation given a hypothesized location
 # ensure hypothesized location is allowed. if yes, returns probability that location is correct - otherwise, returns probability it is wrong

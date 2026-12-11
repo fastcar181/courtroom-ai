@@ -21,6 +21,7 @@ def flatten(fixes):
     # combines all group of suspects into one flattened set
     return {suspect for fix in (fixes or []) for suspect in fix}
 
+# each solver that accepts a case and returns a set of suspected lies/contradictions
 SOLVERS = {
     "baseline": lambda c: {statement for statement, _ in find_contradictions_baseline(c)},
     "csp": lambda c: flatten(find_lies_csp(c)),
@@ -28,6 +29,7 @@ SOLVERS = {
     "bayes": lambda c: {fact for fact, p_lie in analyze(c)["lie_probability"] if p_lie > 0.05}
 }
 
+# evaluates every json file in a specified folder
 def run_folder(folder, group, solvers=SOLVERS):
     rows = [] # store results
     # get all files ending in.json inside the folder
@@ -36,7 +38,7 @@ def run_folder(folder, group, solvers=SOLVERS):
         lie_type = json.loads(path.read_text()).get("lie_type", "handwritten")
         case = load_case(path)
         lies = set(case.lies)
-        # run each solver
+        # run each solver on the current case
         for name, solver in solvers.items():
             start = time.perf_counter()
             suspects = solver(case)
@@ -56,7 +58,7 @@ def run_folder(folder, group, solvers=SOLVERS):
             })
     return rows
 
-# group results
+# group individual results from run_folder
 def summarize(df):
     table = df.groupby(["group", "lie_type", "solver"]).agg(
         cases=("case", "count"),
@@ -70,7 +72,8 @@ def summarize(df):
     table["catch_rate"] = (table.caught/table.planted).where(table.planted > 0)
     return table
 
-# compare the number of nodes that are searched for each csp variant
+# compare three csp configurations: plain backtracking, forward checking, forward checking + mrv
+# record total search nodes explored and total execution time
 def csp_ablation_study(cases):
     rows = []
     # go thru each csp variant
@@ -89,7 +92,9 @@ def csp_ablation_study(cases):
     assert len({row["answers"] for row in rows}) == 1, "csp variants bug" # each csp variant should produce the same answer
     return pd.DataFrame(rows).drop(columns="answers")
 
+# investigates contribution of individual logical rules
 def logic_ablation_study(cases):
+    # save original list
     all_rules = list(logic_module.RULES)
     # create configs w/ all the rules and removing each rule indvidually
     configs = [("all rules", all_rules)] + [(f"without {rule.__name__}", [r for r in all_rules if r is not rule]) for rule in all_rules]

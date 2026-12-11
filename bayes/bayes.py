@@ -134,7 +134,12 @@ def analyze(case, statements=None):
     return {"trust": trust, "place": place_posterior, "lie_probability": lie_probability}
 
 def bayes_suspects(case, threshold=0.5):
+    # retrieve the lie probability of each statement
     probs = analyze(case)["lie_probability"]
+    # count how many observations exist for each person at each time
+    # count evidence observations
     seen = Counter((f.person, f.time) for f in case.evidence)
+    # include witness statements
     seen.update((f.person, f.time) for f, _ in probs)
+    # return statements whose lie probability exceeds the threshold if more than one observation exists for that (person, time)
     return {f for f, p in probs if p > threshold + 1e-6 and seen[(f.person, f.time)] > 1}

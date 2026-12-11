@@ -1,4 +1,4 @@
-from collections import defaultdict
+from collections import defaultdict, Counter
 from itertools import product
 from csp.csp import allowed_places, collect_places
 from utils.case import EVIDENCE_TYPES, DEFAULT_RELIABILITY_EVIDENCE
@@ -132,4 +132,9 @@ def analyze(case, statements=None):
         p_true = sum(place_posterior[var][x] for x in allowed)
         lie_probability.append((fact, 1-p_true))
     return {"trust": trust, "place": place_posterior, "lie_probability": lie_probability}
-        
+
+def bayes_suspects(case, threshold=0.5):
+    probs = analyze(case)["lie_probability"]
+    seen = Counter((f.person, f.time) for f in case.evidence)
+    seen.update((f.person, f.time) for f, _ in probs)
+    return {f for f, p in probs if p > threshold + 1e-6 and seen[(f.person, f.time)] > 1}

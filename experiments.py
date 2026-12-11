@@ -9,7 +9,7 @@ from utils.case import load_case
 from solver.solver import find_contradictions_baseline, find_lies
 from csp.csp import find_lies_csp, make_csp_checker
 from logic.logic import find_lies_logic
-from bayes.bayes import analyze
+from bayes.bayes import analyze, bayes_suspects
 from generator import make_case
 import logic.logic as logic_module
 
@@ -26,7 +26,7 @@ SOLVERS = {
     "baseline": lambda c: {statement for statement, _ in find_contradictions_baseline(c)},
     "csp": lambda c: flatten(find_lies_csp(c)),
     "logic": lambda c: flatten(find_lies_logic(c)),
-    "bayes": lambda c: {fact for fact, p_lie in analyze(c)["lie_probability"] if p_lie > 0.05}
+    "bayes": bayes_suspects
 }
 
 # evaluates every json file in a specified folder

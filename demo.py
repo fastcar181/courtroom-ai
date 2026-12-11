@@ -6,7 +6,7 @@ from solver.solver import find_contradictions_baseline, find_lies
 from csp.csp import find_lies_csp, make_csp_checker
 from logic.logic import find_lies_logic
 from utils.helper import minutes_to_time
-from bayes.bayes import analyze, DEFAULT_RELIABILITY_WITNESS, reliability_of
+from bayes.bayes import analyze, DEFAULT_RELIABILITY_WITNESS, reliability_of, bayes_suspects
 import time
 
 def format_fact(fact):
@@ -47,7 +47,7 @@ def describe_fixes(fixes):
 def describe_bayes(case, threshold=0.5, tolerance=1e-6):
     result = analyze(case)
     probs = result["lie_probability"]
-    suspects = [fact for fact, p_lie in result["lie_probability"] if p_lie > threshold]
+    suspects = bayes_suspects(case)
     if suspects:
         return "suspect -> " + "; ".join(format_fact(suspect) for suspect in suspects)
     ties = [f for f, p in probs if abs(p-threshold) <= tolerance]

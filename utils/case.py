@@ -10,7 +10,7 @@ EVIDENCE_TYPES = {
     "documentary": 0.70,
     "digital": 0.65
 }
-DEFAULT_RELIABILITY_EVIDENCE = 0.60
+DEFAULT_RELIABILITY_EVIDENCE = 0.90
 
 @dataclass(frozen=True)
 class Fact:

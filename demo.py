@@ -44,12 +44,16 @@ def describe_fixes(fixes):
     options = [" + ".join(format_fact(suspect) for suspect in fix) for fix in fixes]
     return "clash detected, uncertain who: " + " OR ".join(options)
 
-def describe_bayes(case, threshold=0.5):
+def describe_bayes(case, threshold=0.5, tolerance=1e-6):
     result = analyze(case)
+    probs = result["lie_probability"]
     suspects = [fact for fact, p_lie in result["lie_probability"] if p_lie > threshold]
-    if not suspects:
-        return "no statement is more likely false than true"
-    return "suspect -> " + "; ".join(format_fact(suspect) for suspect in suspects)
+    if suspects:
+        return "suspect -> " + "; ".join(format_fact(suspect) for suspect in suspects)
+    ties = [f for f, p in probs if abs(p-threshold) <= tolerance]
+    if ties:
+        return "tie, equal reliability so can't pick: " + " OR ".join(format_fact(t) for t in ties)
+    return "no statement is more likely false than true"
 
 # run baseline, csp, and logic solvers on the case
 def run_solvers(case):

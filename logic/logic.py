@@ -6,6 +6,10 @@ def fact_to_logic(facts):
     for f in facts:
         if f.place.startswith("with:"):
             out.add(("with", f.person, f.time, f.place[5:]))
+        elif f.place.startswith("!"):
+            out.add(("not_at", f.person, f.time, f.place[1:]))
+        elif "|" in f.place:
+            continue
         else:
             out.add(("at", f.person, f.time, f.place))
     return out

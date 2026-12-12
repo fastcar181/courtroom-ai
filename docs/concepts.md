@@ -37,7 +37,7 @@ https://www.geeksforgeeks.org/artificial-intelligence/constraint-satisfaction-pr
 Logic represents what is known as *facts* then applies *if-then* rules to derive new facts. A contradiction is a derived set of facts that can't hold simultaneously. Here, facts are tuples such as `(at, alice, 15:00, park)` and `(with, alice, 15:00, bob)`.
 
 ### Solution
-1. **Forward Chaining**: Forward Chaining is data-driven. Start with the known facts, apply every defined logic rule, add what's derived, and repeat until a fall pass adds nothing new. It terminates because the set of possible facts is finite and the known set only grows. 
+1. **Forward Chaining**: Forward Chaining is data-driven. Start with the known facts, apply every defined logic rule, add what's derived, and repeat until a full pass adds nothing new. It terminates because the set of possible facts is finite and the known set only grows. 
 
 ### In this Project
 * **Travel**: If a person A is at X at time , they can't be at Y at time t' when |t - t'| is less than the known trip time from X to Y.
